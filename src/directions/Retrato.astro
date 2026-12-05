@@ -1,0 +1,53 @@
+---
+import Icon from '../components/Icon.astro';
+---
+<section class="retrato" aria-labelledby="retrato-title">
+  <div class="grid">
+    <div class="copy">
+      <div class="edition" data-reveal><span class="mark" aria-hidden="true">✳</span><span>TONY ROMO<br />PORTAFOLIO INDEPENDIENTE</span></div>
+      <div class="title" data-reveal>
+        <p>DISEÑO WEB &amp; SOFTWARE</p>
+        <h1 id="retrato-title">Hola, soy Jose Antonio.<br /> <span>Diseño para que te elijan.</span></h1>
+      </div>
+      <div class="lower" data-reveal>
+        <p>Diseño menús que convierten una elección en un pedido por WhatsApp y landings donde agendar es fácil.</p>
+        <div class="links"><a href="#casos">Ver proyectos <Icon name="down" size={16}/></a><a href="#contacto">Contacto <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+    <figure class="portrait" data-reveal>
+      <img src="/tony-retrato-transparente.png" alt="Retrato de Jose Antonio" width="400" height="400" />
+      <figcaption><span>TONY ROMO</span><span>DESARROLLO WEB</span></figcaption>
+    </figure>
+  </div>
+  <div class="ledger" aria-label="Servicios">
+    <div><span>01.</span><strong>Menús para WhatsApp</strong></div>
+    <div><span>02.</span><strong>Landings con agenda</strong></div>
+    <div><span>03.</span><strong>QR y NFC</strong></div>
+  </div>
+</section>
+
+<style lang="scss">
+  .retrato { --base:#252525; --paper:#171717; --ink:#f4f4f2; --muted:#b5b5b3; --line:#535353; --accent:#d6d6d2; margin:clamp(.7rem, 2.5vw, 2.35rem); background:var(--base); color:var(--ink); }
+  .grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); min-height:clamp(420px, 45vw, 630px); align-items:center; }
+  .copy { display:flex; flex-direction:column; justify-content:space-between; gap:clamp(1.5rem, 4vw, 3.4rem); padding:clamp(1.35rem,4vw,4.25rem); }
+  .edition,.links { display:flex; align-items:center; gap:.85rem; }
+  .edition { font:600 .74rem/1.45 ui-monospace,monospace; letter-spacing:.09em; }
+  .mark { width:2.35rem; height:2.35rem; display:grid; place-items:center; border:1px solid var(--ink); border-radius:50%; font:400 1.25rem/1 sans-serif; }
+  .title p { margin:0 0 .65rem; font:600 .72rem/1.5 ui-monospace,monospace; color:var(--muted); letter-spacing:.09em; }
+  h1 { font:550 clamp(2.3rem, 4.5vw, 5rem)/1.04 var(--font-display, Arial, sans-serif); margin:0; letter-spacing:-.07em; overflow-wrap:anywhere; }
+  h1 span { color:var(--muted); }
+  .lower p { color:var(--muted); font-size:clamp(1rem, 1.45vw, 1.15rem); line-height:1.6; max-width:34ch; margin:0 0 1.1rem; }
+  .links { flex-wrap:wrap; }
+  .links a { background:var(--accent); color:var(--paper); display:inline-flex; gap:.5rem; align-items:center; font-size:.86rem; font-weight:650; white-space:nowrap; padding:.7rem .85rem; text-decoration:none; border:1px solid var(--ink); }
+  .links a + a { background:transparent; color:var(--ink); }
+  .links a:hover { background:var(--ink); color:var(--paper); }
+  .links a:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .portrait { margin:clamp(1rem, 4vw, 4rem); margin-inline-start:0; position:relative; min-height:0; aspect-ratio:1; border-radius:.45rem; background:var(--muted); overflow:hidden; }
+  .portrait img { width:100%; height:100%; position:absolute; object-fit:contain; object-position:center bottom; filter:grayscale(1); }
+  figcaption { position:absolute; inset:auto 0 0; display:flex; justify-content:space-between; align-items:center; gap:1rem; background:var(--paper); color:var(--ink); padding:1rem 1.25rem; font:500 .68rem/1.25 ui-monospace,monospace; letter-spacing:.09em; }
+  .ledger { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line); }
+  .ledger div { padding:1rem; border-right:1px solid var(--line); display:flex; gap:.75rem; align-items:center; font-size:.8rem; }
+  .ledger div:nth-child(3) { border:0; }
+  .ledger span { font-family:ui-monospace,monospace; color:var(--muted); }
+  @media (max-width:680px) { .grid { grid-template-columns:minmax(0,1fr); } .portrait { min-height:0; aspect-ratio:1.1; margin:0 1.35rem 1.35rem; } .ledger { grid-template-columns:minmax(0,1fr); } .ledger div,.ledger div:nth-child(3) { border-right:0; border-bottom:1px solid var(--line); } }
+</style>

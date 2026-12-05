@@ -1,0 +1,39 @@
+.direction-shell[data-direction='plano']{
+  --paper:#080a0e;--ink:#eff2f8;--soft:#a3a9b5;--line:#333945;--accent:#e1e9f8;--card:#10131a;--on-accent:#080a0e;
+  --font-body:'TR Inter',system-ui,sans-serif;--font-display:'TR Space',system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);font-family:var(--font-body);
+  .site-nav{background:#090b12;color:var(--ink);border-color:var(--line);font-family:'TR Plex Mono',ui-monospace,monospace;}
+  .portfolio-story{padding-block:clamp(2.5rem,7vw,6.2rem);}
+  .story-head { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:end; gap:.7rem 2rem; border-bottom:1px solid var(--line); padding:0 0 1.35rem; margin:0 auto; max-width:80rem; text-align:left; }
+  .story-head>*{margin:0;}
+  .story-head h2 { grid-column:1; font-size:clamp(2.45rem,5vw,5.8rem); letter-spacing:-.068em; font-family:var(--font-display); line-height:.94; }
+  .story-head p:last-child { grid-column:2; color:var(--soft); align-self:end;}
+  .story-index,.project-label { color:var(--accent);font:.66rem/1.4 'TR Plex Mono',ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase; }
+  .project-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin:0 auto; max-width:80rem; border-left:1px solid var(--line); }
+  .project { min-width:0; display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr; gap:0; overflow:hidden; border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:0;background:var(--card); }
+  .project--birria { grid-column:1/-1; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto; }
+  .project-shot{ order:0; min-height:0; width:100%; height:auto; aspect-ratio:2.2; overflow:hidden; display:grid;place-items:center; background:#080a10; border:0;border-bottom:1px solid var(--line);border-radius:0; }
+  .project-shot img { width:100%;height:100%;max-height:none;object-fit:contain;object-position:center; }
+  .project--birria .project-shot { border-right:1px solid var(--line);border-bottom:0; }
+  .project-info{ order:1; min-width:0; padding:clamp(.9rem,2.5vw,1.95rem); display:grid; align-content:start; gap:.56rem; }
+  .project-info>*{margin:0;}
+  .project-name{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.65rem);letter-spacing:-.048em;line-height:1.05;}
+  .project-copy{color:var(--soft);}
+  .project-link{font:700 .74rem/1.4 'TR Plex Mono',ui-monospace,monospace; text-transform:uppercase;letter-spacing:.07em; justify-self:start; }
+  .service-strip,.process-strip { border-block-start:1px solid var(--line); background:var(--paper); padding-block:clamp(2.3rem,6.5vw,5.4rem);text-align:left; }
+  .service-strip h2,.process-strip h2,.portfolio-contact h2{font-family:var(--font-display);font-size:clamp(2rem,4.6vw,4.5rem);letter-spacing:-.067em;line-height:.96;}
+  .service-list,.process-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13.2rem),1fr)); gap:0; margin-top:2rem; border-left:1px solid var(--line);border-top:1px solid var(--line); }
+  .service,.process-step { min-width:0; border:0; border-bottom:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:var(--card);padding:1.5rem; }
+  .process-list{counter-reset:steps;}
+  .process-step::before{counter-increment:steps;content:'PASO 0' counter(steps);color:var(--accent);font:.65rem/1.35 'TR Plex Mono',ui-monospace,monospace;letter-spacing:.12em;}
+  .portfolio-contact{padding-block:clamp(3rem,8vw,7rem); text-align:left; border-block:1px solid var(--line); background-color:#0d111a;background-image:radial-gradient(#323c50 1px,transparent 1px);background-size:15px 15px;color:var(--ink);}
+  .portfolio-contact a {color:var(--accent);}
+  .site-footer{background:#090b12;border-color:var(--line);font-family:'TR Plex Mono',ui-monospace,monospace;color:var(--soft);}
+  @media(max-width:680px){
+    .story-head{grid-template-columns:minmax(0,1fr);}
+    .story-head p:last-child{grid-column:1;}
+    .project-list,.project--birria{grid-template-columns:minmax(0,1fr);}
+    .project--birria .project-shot{border-right:0;border-bottom:1px solid var(--line);}
+    .project-shot{aspect-ratio:1.65;}
+  }
+}

@@ -1,0 +1,39 @@
+.direction-shell[data-direction='orbita'] {
+  --paper:#ecece6; --ink:#171814; --soft:#51554f; --line:#cacbc3; --accent:#463d8f; --card:#e3e4dc; --on-accent:#fff; --font-display:"TR Newsreader",Georgia,serif; --font-body:"TR Inter",Arial,sans-serif;
+  --orbit-blue:#6254a1; --orbit-salmon:#e46062; --orbit-lime:#e69d1d; --orbit-green:#09b5d6; --orbit-mono:"TR Plex Mono",ui-monospace,monospace;
+  background:var(--paper);color:var(--ink);
+  .site-nav,.portfolio-story,.service-strip,.process-strip,.portfolio-contact,.site-footer{width:calc(100% - clamp(2rem,8vw,8rem));max-width:100rem;margin-inline:auto}
+  .site-nav,.site-footer{font-family:var(--orbit-mono);letter-spacing:.045em;color:var(--soft)}
+  .site-nav{border-bottom:1px solid var(--line)}
+  .portfolio-story,.service-strip,.process-strip,.portfolio-contact{padding-block:clamp(3rem,7.6vw,8rem)}
+  .story-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start;gap:1rem}
+  .story-head h2,.service-strip h2,.process-strip h2,.portfolio-contact h2{font-family:var(--font-display);font-weight:500;letter-spacing:-.055em;line-height:.94;max-width:16ch}
+  .story-index,.project-label,.project-link{font:650 .72rem/1.35 var(--orbit-mono);letter-spacing:.05em}
+  .story-index{border-top:1px solid var(--line);padding-top:.65rem;color:var(--soft)}
+  .project-list{display:block;counter-reset:orbit-item;margin-top:clamp(2rem,4vw,4.5rem)}
+  .project{counter-increment:orbit-item;display:grid;grid-template-columns:2.75rem minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(.7rem,3vw,3rem);padding:.95rem 0;border-top:1px solid var(--line);min-width:0;background:none}
+  .project:last-child{border-bottom:1px solid var(--line)}
+  .project::before{grid-column:1;grid-row:1;align-self:start;content:counter(orbit-item,decimal-leading-zero);font:700 .7rem/1 var(--orbit-mono);width:2.1rem;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card)}
+  .project:nth-child(1)::before{background:var(--orbit-blue);color:white}
+  .project:nth-child(2)::before{background:var(--orbit-salmon)}
+  .project:nth-child(3)::before{background:var(--orbit-lime)}
+  .project:nth-child(4)::before{background:var(--orbit-green);color:#132d21}
+  .project-info{grid-column:2;grid-row:1;padding:0}
+  .project-shot{grid-column:3;grid-row:1;display:block;aspect-ratio:2.1;min-height:0;overflow:hidden;border-radius:.25rem;background:var(--card);border:1px solid var(--line)}
+  .project-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .project-name{font-family:var(--font-display);font-weight:600;letter-spacing:-.06em;margin-block:.35rem;line-height:1.02}
+  .project-copy{max-width:40ch;line-height:1.48;color:var(--soft)}
+  .project-link{align-self:start;display:inline-block;background:transparent;color:var(--accent);border:0;border-radius:0;padding:.15rem 0;text-underline-offset:4px}
+  .service-strip,.process-strip{border-block-start:1px solid var(--line)}
+  .service-list,.process-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));gap:1rem 2rem}
+  .service,.process-step{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:1rem 0;color:var(--ink)}
+  .service::before,.process-step::before{content:'';display:block;width:.72rem;aspect-ratio:1;background:var(--accent);border-radius:50%;margin-bottom:1rem}
+  .service:nth-child(2)::before,.process-step:nth-child(2)::before{background:var(--orbit-salmon)}
+  .service:nth-child(3)::before,.process-step:nth-child(3)::before{background:var(--orbit-green)}
+  .process-step:nth-child(4)::before{background:var(--orbit-lime)}
+  .portfolio-contact{border-block:1px solid var(--line);text-align:center;display:grid;justify-items:center;text-wrap:balance}
+  .portfolio-contact h2{max-width:18ch}
+  .portfolio-contact a{border-radius:999px}
+  .site-footer{padding-block:1.3rem}
+  @media(max-width:650px){.story-head{grid-template-columns:minmax(0,1fr)}.project{grid-template-columns:1.5rem minmax(0,1fr);gap:.7rem}.project::before{width:1.35rem;font-size:.59rem}.project-info{grid-column:2;grid-row:1}.project-shot{grid-column:2;grid-row:2;aspect-ratio:1.65}.service-list,.process-list{grid-template-columns:minmax(0,1fr);gap:0}.service,.process-step{padding:1.1rem 0}}
+}

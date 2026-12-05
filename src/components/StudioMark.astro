@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+const { direction = 'galeria' } = Astro.props;
+const labels:Record<string,string>={orbita:'Órbita',galeria:'Galería',firma:'Firma',plano:'Plano',lienzo:'Lienzo',retrato:'Retrato',secuencia:'Secuencia'};
+---
+<div class="signature u-shell" data-signature={direction}>
+ <span class="signature__frame" aria-hidden="true">
+  <svg viewBox="0 0 80 44" fill="none" stroke="currentColor" stroke-width="1.45">
+   {direction==='orbita' && <><ellipse class="s-line" pathLength="1" cx="40" cy="22" rx="32" ry="14"/><ellipse class="s-line s-delay" pathLength="1" cx="40" cy="22" rx="26" ry="8" transform="rotate(-24 40 22)"/><circle class="s-dot" cx="67" cy="20" r="4" fill="currentColor"/><circle cx="40" cy="22" r="2" fill="currentColor"/></>}
+   {direction==='galeria' && <><path class="s-line" pathLength="1" d="M13 35V9h36v26zM27 35V17h40v18z"/><path class="s-line s-delay" pathLength="1" d="M15 30 27 19l12 10 8-6 17 11"/><circle class="s-dot" cx="58" cy="23" r="3" fill="currentColor"/></>}
+   {direction==='firma' && <><circle class="s-line" pathLength="1" cx="40" cy="22" r="18"/><path class="s-line s-delay" pathLength="1" d="M27 15h19m-10 0v14m8-9h7a4 4 0 0 1-1 7h-6m5 0 5 5m-10-12v12"/></>}
+   {direction==='plano' && <><rect class="s-line" pathLength="1" x="11" y="8" width="58" height="28"/><path class="s-line s-delay" pathLength="1" d="M15 27h12l7-9 7 13 8-16 5 12h10M40 4v5m0 27v5M6 22h6m57 0h6"/></>}
+   {direction==='lienzo' && <><rect class="s-line" pathLength="1" x="9" y="8" width="62" height="28" rx="10"/><path class="s-line s-delay" pathLength="1" d="M40 12v20M30 22h20m-17-7 14 14m0-14L33 29"/></>}
+   {direction==='retrato' && <><path class="s-line" pathLength="1" d="M14 10h52v24H14zM40 10v24"/><path class="s-line s-delay" pathLength="1" d="M44 29c1-4 4-4 7-6-2-1-3-3-3-5a4 4 0 0 1 8 0c0 2-1 4-3 5 3 2 6 2 7 6M19 16h14m-14 6h10m-10 6h13"/></>}
+   {direction==='secuencia' && <><path class="s-line" pathLength="1" d="M9 22h62"/><circle cx="11" cy="22" r="3" fill="currentColor"/><circle class="s-dot" cx="30" cy="22" r="3" fill="currentColor"/><circle class="s-dot s-delay" cx="49" cy="22" r="3" fill="currentColor"/><circle cx="68" cy="22" r="3" fill="currentColor"/></>}
+  </svg>
+ </span>
+ <span class="signature__name">{labels[direction]??'Firma visual'}</span>
+ <button type="button" class="signature__replay" data-replay-signature><Icon name="replay" size={16}/> <span>Repetir entrada</span></button>
+</div>
+<style lang="scss">
+.signature{display:flex;align-items:center;gap:.7rem;padding-block:.46rem;min-height:3.5rem;border-bottom:1px solid var(--line)}
+.signature__frame{width:68px;height:39px;display:grid;place-items:center;color:var(--signal,var(--accent))}
+.signature svg{width:100%;height:auto}.signature__name{font:600 .78rem var(--font-body);color:var(--soft)}
+.signature__replay{margin-inline-start:auto;display:inline-flex;gap:.38rem;align-items:center;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-height:38px;padding:.25rem .66rem;font-size:.75rem}
+.signature__replay:hover{border-color:var(--ink)}
+.signature.is-signing :global(.s-line){stroke-dasharray:1;animation:draw-mark .68s cubic-bezier(.2,.65,.2,1) both}
+.signature.is-signing :global(.s-dot){transform-box:fill-box;transform-origin:center;animation:appear-mark .51s ease-out both}
+.signature.is-signing :global(.s-delay){animation-delay:.17s}
+@keyframes draw-mark{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appear-mark{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.signature.is-signing :global(.s-line),.signature.is-signing :global(.s-dot){animation:none}}
+</style>

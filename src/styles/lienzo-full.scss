@@ -1,0 +1,87 @@
+.direction-shell[data-direction='lienzo'] {
+  --paper: #3b3b3b;
+  --ink: #f7f7f7;
+  --soft: #b5b5b5;
+  --line: #383838;
+  --accent: #f7f7f7;
+  --card: #070707;
+  --on-accent: #111;
+  --font-display: "TR Manrope", Arial, Helvetica, sans-serif;
+  --font-body: "TR Inter", Arial, Helvetica, sans-serif;
+  --canvas-gutter: clamp(.7rem, 2.2vw, 2rem);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+
+  .site-nav { margin-inline: auto; padding-inline: var(--canvas-gutter); }
+  .site-nav a[aria-current] { border-color: var(--accent); }
+  .portfolio-story, .service-strip, .process-strip, .portfolio-contact, .site-footer {
+    width: auto;
+    max-width: none;
+    margin-inline: var(--canvas-gutter);
+    padding-inline: clamp(1rem, 4vw, 3.9rem);
+  }
+  .portfolio-story {
+    margin-block: var(--canvas-gutter);
+    padding-block: clamp(2rem, 5vw, 5rem);
+    border: 1px solid var(--line);
+    border-radius: clamp(18px, 3vw, 44px);
+    background: var(--card);
+  }
+  .story-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: end;
+    gap: clamp(.8rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: clamp(1.5rem, 3vw, 3.2rem);
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+  }
+  .story-head h2, .portfolio-contact h2 { font-family: var(--font-display); font-weight: 660; letter-spacing: -.075em; }
+  .story-index, .project-label { color: var(--soft); }
+  .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.9rem, 2.7vw, 2.3rem); }
+  .project {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: clamp(12px, 2vw, 27px);
+    overflow: clip;
+    background: var(--card);
+    transition: border-color 200ms ease;
+  }
+  .project--birria { grid-column: 1/-1; }
+  .project-shot { display: block; min-width: 0; position: relative; aspect-ratio: 16 / 10; margin: 0; overflow: clip; border-radius: 0; background: var(--card); }
+  .project--birria .project-shot { aspect-ratio: 2.3 / 1; }
+  .project-shot img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; transition: transform 450ms cubic-bezier(.2,.75,.2,1); }
+  .project:focus-within { border-color: var(--accent); }
+  @media (hover:hover) {
+    .project:hover { border-color: var(--soft); }
+    .project:has(.project-shot[href]:hover) .project-shot img { transform: scale(1.025); }
+  }
+  .project-info { width: auto; min-width: 0; padding: clamp(.9rem, 2.5vw, 2rem); }
+  .project-name { font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 3.5rem); font-weight: 640; letter-spacing: -.066em; }
+  .project-copy { max-width: 51ch; }
+  .project-link { display: inline-flex; gap: .45rem; border-radius: 10rem; padding: .45rem .75rem; color: var(--ink); border: 1px solid var(--line); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; }
+  .project-link:hover { background: var(--accent); color: var(--on-accent); }
+  .service-strip, .process-strip, .portfolio-contact {
+    margin-block: var(--canvas-gutter);
+    background: var(--card);
+    padding-block: clamp(1.9rem, 4.5vw, 4rem);
+    border-radius: clamp(16px, 2.8vw, 34px);
+    border: 1px solid var(--line);
+  }
+  .service-strip { background: var(--card); }
+  .service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service { padding: clamp(.9rem, 2vw, 1.6rem); background: #101010; border: 1px solid var(--line); border-radius: 1rem; }
+  .process-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .process-step { border-top: 1px solid var(--line); padding-top: .9rem; }
+  .portfolio-contact { background: var(--card); color: var(--ink); }
+  .portfolio-contact h2::after { content: "*"; color: #eaca51; margin-inline-start: .08em; }
+  .site-footer { padding-block: 1rem 1.5rem; color: var(--soft); }
+
+  @media (max-width: 660px) {
+    .story-head, .project-list, .service-list { grid-template-columns: minmax(0, 1fr); }
+    .project--birria .project-shot { aspect-ratio: 16 / 10; }
+  }
+}

@@ -1,0 +1,63 @@
+---
+import Icon from './Icon.astro';
+interface Props { direction?: string; }
+const { direction = 'galeria' } = Astro.props;
+const title:Record<string,[string,string]> = {
+ orbita:['Índice de proyectos','Trabajo seleccionado.'], galeria:['Galería de proyectos','Ver el trabajo.'], firma:['De la idea a la pantalla','Trabajo que ya puedes probar.'],
+ secuencia:['Sigue explorando','Los proyectos, a tu ritmo.'], plano:['Registro de proyectos','Trabajo en funcionamiento.'], lienzo:['Selección de trabajo','Lo que hemos puesto en línea.'], retrato:['Proyectos seleccionados','Así se ve mi trabajo.'],
+};
+const [kicker,head] = title[direction] ?? title.galeria;
+const work = [
+ {kind:'birria',no:'01',title:'Birria de Barrio',label:'Demo · Menú y carrito',copy:'Elige platillos, revisa el subtotal y ve el mensaje listo para WhatsApp. La demo no envía pedidos.',href:'/demo-birria/',cta:'Probar carrito', alt:'Hero del menú demo Birria de Barrio, con tipografía grande y fondo rojo.'},
+ {kind:'ibsa',no:'02',title:'IBSA Nutrición',label:'Proyecto real · Cal.com externo',copy:'La landing presenta los servicios y abre la agenda de Cal.com en otra pestaña.',href:'https://www.ibsa-nutricion.com/',cta:'Ver sitio',alt:'Portada real de IBSA Nutrición, con el retrato de la nutrióloga y botón Agendar consulta.'},
+ {kind:'total',no:'03',title:'Total Property Builders',label:'Proyecto real · Cal.com integrado',copy:'La página presenta el desarrollo inmobiliario y permite elegir horario desde su sección de contacto.',href:'https://totalpropertybuildersnvmx.com/?lang=en',cta:'Ver sitio',alt:'Portada real de Total Property Builders para el desarrollo CENTRIX.'},
+ {kind:'kuni',no:'04',title:'Kuni Cocinas y Closets',label:'Proyecto real · Catálogo y cotización',copy:'Galerías de proyectos a medida y contacto directo para cotizar por WhatsApp.',href:'https://kuni-rho.vercel.app/',cta:'Ver sitio',alt:'Portada real de Kuni, con el titular Transforma tu espacio y fotografías de carpintería.'},
+ {kind:'tech',no:'05',title:'Jose Antonio · Portafolio técnico',label:'Proyecto personal · Software',copy:'Una presentación interactiva de mi trabajo como ingeniero de software, en formato terminal.',href:'https://www.tonyromo.org/',cta:'Ver portafolio técnico',alt:'Portada real del portafolio técnico de Jose Antonio, con interfaz inspirada en una terminal.'},
+] as const;
+const services = [
+ {no:'01',title:'Menú digital',copy:'Una carta móvil con tu marca, fotos, categorías, precios y carrito. El cliente arma su pedido y abre WhatsApp con el mensaje listo; tu negocio confirma disponibilidad y total.', items:['Un enlace por negocio','Carrito y subtotal','Sin crear una cuenta']},
+ {no:'02',title:'Stands QR + NFC',copy:'Stands físicos personalizados para que tu carta se abra con la cámara o al acercar el celular. QR y NFC apuntan a la misma dirección.', items:['Personalización con tu marca','Prueba antes de entregar','Sin volver a imprimir por un cambio de precio']},
+ {no:'03',title:'Landing de servicios',copy:'Una página rápida para explicar qué haces, mostrar tu trabajo y convertir una visita en una consulta o una cotización.', items:['Diseño adaptado al negocio','Contacto por WhatsApp o enlace','Dominio y hosting en tu cuenta']},
+ {no:'04',title:'Agenda con Cal.com',copy:'Agrega citas a tu landing sin construir un sistema desde cero. Configuro horarios y tipos de cita, e integro la agenda en el sitio o por enlace externo.', items:['Cuenta a nombre del negocio','Agenda externa o integrada','Prueba del flujo de reserva']},
+] as const;
+const process = [
+ ['01','Pruebas una demo','Ves una muestra privada con tu marca y acordamos el alcance.'],
+ ['02','Validamos el contenido','Me compartes fotos, precios y servicios; apruebas la versión antes de lanzar.'],
+ ['03','Publicamos y probamos','Configuro tu dominio y hosting, pruebo móvil, pedidos o agenda, y verifico QR/NFC si los contratas.'],
+ ['04','Te quedas con tu sitio','Recibes los archivos acordados y tú conservas las cuentas. Puedes cambiar de proveedor.'],
+];
+---
+<section class="portfolio-story u-shell" id="casos">
+  <header class="story-head" data-entrance>
+    <p class="story-index u-kicker">{kicker}</p><h2>{head}</h2>
+    <p class="story-summary">Una demo que puedes probar y proyectos que puedes abrir. Las imágenes muestran las portadas reales.</p>
+  </header>
+  <div class="project-list">
+    {work.map(w => <article class:list={['project','project--'+w.kind]} data-entrance>
+      <a aria-label={w.cta + ': ' + w.title} class="project-shot" href={w.href} target="_blank" rel="noopener noreferrer"><img src={'/cases/'+w.kind+'.webp'} alt={w.alt} width="1440" height="850" loading="lazy" decoding="async" /></a>
+      <div class="project-info"><p class="project-label"><span>{w.label}</span><span class="project-no" aria-hidden="true">{w.no}</span></p>
+      <h3 class="project-name">{w.title}</h3><p class="project-copy">{w.copy}</p><div class="project-actions"><a class="project-link" href={w.href} target="_blank" rel="noopener noreferrer">{w.cta}<Icon name="open" size={16}/></a><a class="project-capture" href={'/cases/'+w.kind+'.webp'} target="_blank" rel="noopener noreferrer"><Icon name="screen" size={15}/> Captura completa</a></div></div>
+    </article>)}
+  </div>
+</section>
+<section class="service-strip u-shell" id="servicios">
+  <div class="section-intro" data-entrance><p class="u-kicker">Servicios</p><h2>Qué puedo hacer para tu negocio.</h2><p>Elige lo que necesitas. El menú, los stands y la agenda se pueden cotizar por separado.</p></div>
+  <div class="service-list">{services.map(s=><article class="service" data-entrance><span class="service-icon"><Icon name={s.no==='01'?'menu':s.no==='02'?'nfc':s.no==='03'?'web':'date'} size={22}/></span><span class="service-no" aria-hidden="true">{s.no}</span><h3>{s.title}</h3><p>{s.copy}</p><ul>{s.items.map(item=><li>{item}</li>)}</ul></article>)}</div>
+</section>
+<section class="process-strip u-shell" id="proceso">
+ <div class="section-intro" data-entrance><p class="u-kicker">Proceso y entrega</p><h2>De la demo al sitio en línea.</h2></div>
+ <ol class="process-list">{process.map(([n,label,copy])=><li class="process-step" data-entrance><span aria-hidden="true">{n}</span><h3>{label}</h3><p>{copy}</p></li>)}</ol>
+ <div class="policy" id="soporte" data-entrance>
+  <h3>Lo que queda claro desde el inicio.</h3>
+  <div class="policy-details">
+   <details><summary>Dominio, hosting y archivos</summary><p>El dominio y el hosting quedan en tu cuenta. Recibes la versión publicable y el código acordado. No necesitas abrir GitHub si prefieres recibir los archivos.</p></details>
+   <details><summary>Ajustes, garantía y extras</summary><p>Mi propuesta base prevé dos rondas de ajustes en 14 días y 30 días para corregir defectos de la entrega. Después, los cambios de contenido se cotizan por lote y las funciones nuevas por separado. Todo se detalla antes de empezar.</p></details>
+   <details><summary>Qué pasa cuando alguien pide</summary><p>El carrito prepara el mensaje. La persona lo envía desde WhatsApp y el negocio lo confirma. No hace falta un sistema de pedidos ni pagos para empezar.</p></details>
+  </div>
+ </div>
+</section>
+<section class="portfolio-contact u-shell" id="contacto" data-entrance>
+ <p class="u-kicker">Contacto</p><h2>Cuéntame qué quieres vender o agendar.</h2><p>Te preparo una demo para que veas cómo podría funcionar en tu negocio.</p>
+ <div class="u-cluster"><a class="primary" href="https://www.linkedin.com/in/tony55s/" target="_blank" rel="noopener noreferrer">Hablemos por LinkedIn <Icon name="open" size={17}/></a><a class="primary secondary" href="/demo-birria/" target="_blank" rel="noopener noreferrer">Probar el menú demo <Icon name="open" size={17}/></a></div>
+</section>
+<footer class="site-footer u-shell"><span>Jose Antonio · Diseño y desarrollo web</span><a href="/#propuestas">Comparar propuestas</a></footer>

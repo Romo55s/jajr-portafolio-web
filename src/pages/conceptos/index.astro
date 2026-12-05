@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Cases from '../../components/Cases.astro';
+import Icon from '../../components/Icon.astro';
+import '../../styles/studio.scss';
+import '../../styles/portfolio-base.scss';
+import '../../styles/galeria-full.scss';
+const designs=[
+ ['orbita','Órbita','Retrato circular, puntos cromáticos y señales de navegación.'],
+ ['galeria','Galería','Composición editorial y dos muestras lado a lado.'],
+ ['firma','Firma','Retrato pequeño y un manifiesto tipográfico en negro.'],
+ ['plano','Plano','Cuadrícula punteada y fichas de capacidad, estilo técnico.'],
+ ['lienzo','Lienzo','Tipografía enorme dentro de un lienzo negro de bordes redondos.'],
+ ['retrato','Retrato','Perfil en blanco y negro y composición en dos paneles.'],
+ ['secuencia','Secuencia','Una historia de cuatro proyectos que avanza con el scroll.'],
+];
+---
+<Base title="Siete propuestas">
+ <div class="direction-shell" data-direction="galeria">
+ <Nav />
+ <main id="contenido">
+  <section class="intro u-shell" data-hero><p class="u-kicker" data-reveal>Laboratorio de diseño / revisión privada</p><h1 data-reveal>Siete portafolios, siete formas de contar tu trabajo.</h1><p data-reveal>Abre cada propuesta y recórrela completa. Compara la composición de proyectos, servicios, proceso y contacto. Todos incluyen casos reales y la demo de pedidos. Cada propuesta abre en su propia pestaña.</p></section>
+  <section class="directions u-shell" id="propuestas" aria-label="Siete direcciones visuales">
+  {designs.map(([slug,name,copy],i)=><a class:list={['direction',slug]} href={'/conceptos/'+slug+'/'} target="_blank" rel="noopener noreferrer"><span>{String(i+1).padStart(2,'0')} / PROPUESTA</span><strong>{name}</strong><p>{copy}</p><img src={'/concepts/'+slug+(slug==='secuencia'?'.svg':'.webp')} alt={'Portada de la propuesta '+name} width="720" height="305" loading="lazy" /><span class="open-proposal">Abrir propuesta <Icon name="open" size={16}/></span></a>)}
+  </section><Cases/>
+ </main>
+ </div>
+</Base>
+<script>import '../../scripts/motion';</script>
+<style lang="scss">
+.intro{padding-block:clamp(2.5rem,7vw,6.5rem) clamp(1.5rem,4vw,3rem)}h1{font:750 clamp(2.5rem,7vw,7rem)/.9 var(--font-display);max-width:14ch;letter-spacing:-.065em;margin:.2em 0;overflow-wrap:anywhere}.intro p:last-child{max-width:54ch;color:var(--soft)}
+.directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block-end:var(--space-4)}.direction{--panel:#f0eadd;--panel-ink:#172322;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:space-between;min-height:175px;gap:.2rem;background:var(--panel);color:var(--panel-ink);padding:1.15rem;border:1px solid var(--line);text-decoration:none;transition:transform .18s ease}.direction:hover{transform:translateY(-3px)}.direction span,.direction p{grid-column:1/-1}.direction span{font-size:.59rem;letter-spacing:.12em}.direction strong{font-family:var(--font-display);font-size:clamp(1.6rem,4vw,3.65rem);line-height:1.05;letter-spacing:-.05em}.direction p{margin:0;font-size:.8rem}.direction img{grid-column:1/-1;margin-top:.65rem;width:100%;height:auto;border:1px solid var(--line);border-radius:2px;display:block}.orbita{--panel:#eeeee7}.galeria{--panel:#e8e0d3}.firma{--panel:#171a19;--panel-ink:#fbfaf4}.plano{--panel:#161b24;--panel-ink:#e4efe9}.lienzo{--panel:#292929;--panel-ink:#f4ece6}.retrato{--panel:#d9d8d5}
+@media(max-width:780px){.directions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:465px){.directions{grid-template-columns:minmax(0,1fr)}}
+.direction.secuencia{--panel:#241d25;--panel-ink:#fff1e8;grid-column:span 2}.open-proposal{display:flex;justify-content:space-between;align-items:center;min-height:42px;font-weight:720;font-size:.8rem!important;letter-spacing:0!important;margin-top:.4rem;border-top:1px solid currentcolor}.direction:hover .open-proposal svg{transform:translate(2px,-2px)}.direction img{aspect-ratio:720/305;object-fit:cover;object-position:top}@media(max-width:465px){.direction.secuencia{grid-column:span 1}}
+</style>

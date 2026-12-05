@@ -1,0 +1,63 @@
+.direction-shell[data-direction='retrato'] {
+  --paper: #151515;
+  --ink: #f4f4f2;
+  --soft: #b5b5b3;
+  --line: #454545;
+  --accent: #d6d6d2;
+  --card: #252525;
+  --on-accent: #181818;
+  --font-display: "TR Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "TR Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+
+  .site-nav { border-bottom: 1px solid var(--line); }
+  .portfolio-story, .service-strip, .process-strip, .portfolio-contact, .site-footer {
+    width: min(100% - clamp(1.4rem, 5vw, 4.7rem), 90rem);
+    margin-inline: auto;
+  }
+  .portfolio-story { margin-block: clamp(2.25rem, 6vw, 6rem); }
+  .story-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: clamp(.8rem, 5vw, 4.5rem); align-items: end; border-bottom: 1px solid var(--line); padding-bottom: clamp(1rem, 2.8vw, 2rem); margin-bottom: 0; }
+  .story-head h2, .portfolio-contact h2 { font-family: var(--font-display); font-weight: 550; letter-spacing: -.07em; }
+  .story-index, .project-label, .site-footer { font-family: ui-monospace, monospace; text-transform: uppercase; letter-spacing: .07em; }
+  .project-list { display: block; }
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-width: 0;
+    align-items: stretch;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0;
+    border-radius: 0;
+    background: var(--card);
+  }
+  .project:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); background: var(--paper); }
+  .project:nth-child(even) .project-shot { grid-column: 2; grid-row: 1; }
+  .project:nth-child(even) .project-info { grid-column: 1; grid-row: 1; border-right: 1px solid var(--line); border-left: 0; }
+  .project-shot { position: relative; min-width: 0; min-height: 100%; display: block; aspect-ratio: 16/10; margin: 0; border-radius: 0; overflow: clip; background: var(--card); }
+  .project-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 450ms cubic-bezier(.2,.75,.2,1); }
+  .project:has(.project-shot[href]:focus-visible) { outline: 1px solid var(--accent); outline-offset: -1px; }
+  @media (hover:hover) { .project-shot[href]:hover img { transform: scale(1.025); } }
+  .project-info { width: auto; display: flex; flex-direction: column; justify-content: center; align-items:flex-start; min-width: 0; border-left: 1px solid var(--line); padding: clamp(1.2rem, 4.8vw, 4.8rem); }
+  .project-label { color: var(--soft); }
+  .project-name { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 4.4rem); font-weight: 550; letter-spacing: -.072em; }
+  .project-copy { max-width: 37ch; }
+  .project-link { display: inline-flex; align-self: flex-start; padding: .34rem 0; gap: .35rem; border: 0; border-bottom: 1px solid var(--soft); border-radius: 0; text-decoration: none; transition: border-color 180ms ease, color 180ms ease; }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .service-strip, .process-strip, .portfolio-contact { border-top: 1px solid var(--line); padding-block: clamp(1.6rem, 5vw, 4.8rem); }
+  .service-list, .process-list { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); border: 1px solid var(--line); }
+  .service, .process-step { padding: clamp(.8rem, 2vw, 1.5rem); border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: var(--card); }
+  .service:last-child, .process-step:last-child { border-right: 0; }
+  .portfolio-contact { background: var(--card); padding-inline: clamp(1rem, 4vw, 3.9rem); }
+  .site-footer { padding-block: 1.5rem; color: var(--soft); border-top: 1px solid var(--line); }
+  @media (max-width: 690px) {
+    .story-head, .project, .project:nth-child(even) { grid-template-columns: minmax(0,1fr); }
+    .project:nth-child(even) .project-shot { grid-column:1; grid-row:1; }
+    .project:nth-child(even) .project-info { grid-column:1; grid-row:2; }
+    .project .project-info { border:0; border-top:1px solid var(--line); }
+    .project:nth-child(even) .project-info { border-right:0; }
+    .service, .process-step { border-right:0; }
+  }
+}

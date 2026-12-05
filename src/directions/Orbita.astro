@@ -1,0 +1,65 @@
+---
+import Icon from '../components/Icon.astro';
+import Preview from '../components/Preview.astro';
+---
+<section class="orbita" aria-labelledby="orbita-title">
+  <div class="topline"><span>TONY ROMO</span><span>ESTUDIO WEB INDEPENDIENTE</span><span>AGUASCALIENTES, MX</span></div>
+  <div class="grid">
+    <div class="identity" data-reveal>
+      <span class="eyebrow"><i></i> DISEÑO Y DESARROLLO WEB</span>
+      <h1 id="orbita-title">Web bien hecha<br />para tu negocio.</h1>
+      <p>Menús para pedir por WhatsApp y landings para agendar citas, con la identidad de tu negocio.</p>
+      <a class="work" href="#casos">Ver proyectos <Icon name="down" size={16}/></a>
+    </div>
+    <div class="orbital" data-reveal>
+      <div class="orbit-names" aria-hidden="true"><span>Diseño web</span><span>Menú digital</span><span>Pedidos</span><strong>Proyectos selectos</strong><span>Reservas</span></div>
+      <div class="portrait">
+        <img src="/tony-retrato-transparente.png" alt="Jose Antonio" width="400" height="400" fetchpriority="high" />
+      </div>
+      <span class="dot one"></span><span class="dot two"></span><span class="dot three"></span><span class="dot four"></span><span class="dot five"></span>
+      <span class="caption">01 / TONY ROMO</span>
+    </div>
+    <aside class="index" data-reveal>
+      <span class="eyebrow">01 / EN ACCIÓN</span>
+      <div class="sample" aria-hidden="true"><Preview kind="menu" /></div>
+      <a href="#casos">Menú con carrito <span aria-hidden="true">↗</span></a>
+    </aside>
+  </div>
+  <div class="bottomline"><span>MENÚS DIGITALES · LANDINGS CON AGENDA</span><a href="#contacto">HABLEMOS <b aria-hidden="true">↗</b></a></div>
+</section>
+<style lang="scss">
+.orbita {
+  --paper: #ecece6; --ink: #171814; --muted: #51554f; --line: #cacbc3; --blue: #463d8f;
+  --orange: #e69d1d; --mint: #09b5d6; --rose: #e46062; --lime: #9b8bdb;
+  background: var(--paper); color: var(--ink); padding: clamp(1.1rem, 4vw, 4rem); position: relative;
+}
+.topline,.bottomline { display:flex; justify-content:space-between; align-items:center; border-color:var(--line); border-style:solid; border-width:0 0 1px; padding-bottom:.9rem; font: 600 .68rem/1.4 "TR Plex Mono",ui-monospace,monospace; letter-spacing:.09em; gap:1rem; }
+.bottomline { border-width:1px 0 0; padding:1rem 0 0; }
+.bottomline a,.index a { color:inherit; text-decoration:none; }
+.bottomline a:hover,.index a:hover { text-decoration:underline; }
+.grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.12fr) minmax(0,.48fr); gap:clamp(1rem,4vw,4rem); align-items:center; min-height:min(67vh,44rem); margin:1rem 0; }
+.eyebrow,.orbit-names { position:absolute;display:grid;gap:.14rem;right:-7%;text-align:left;color:var(--muted);font:500 clamp(.65rem,1vw,.94rem)/1.22 "TR Newsreader",Georgia,serif;transform:translateX(50%);z-index:-1; }.orbit-names span{opacity:.7}.orbit-names strong{font-weight:650;color:var(--ink)}
+.caption { font: 600 .68rem/1.4 "TR Plex Mono",ui-monospace,monospace; letter-spacing:.065em; color:var(--muted); }
+.eyebrow i { width:.42rem; height:.42rem; border-radius:50%; background:var(--blue); display:inline-block; margin-right:.3rem; }
+h1 { font: 500 clamp(2.4rem,4.3vw,4.7rem)/.91 "TR Newsreader",Georgia,serif; letter-spacing:-.065em; margin:1.05rem 0 .8rem; overflow-wrap:anywhere; }
+p { max-width:32ch; font-size:clamp(1rem,1.25vw,1.2rem); line-height:1.55; color:var(--muted); margin:0; }
+.work { width:fit-content; display:inline-flex; align-items:center; gap:1.25rem; color:var(--paper); background:var(--ink); border-radius:999px; margin-top:1.4rem; text-decoration:none; padding:.7rem 1rem; font-weight:650; font-size:.8rem; white-space:nowrap; transition:background .22s; }
+.work:hover { background:var(--blue); }
+.orbital { width:min(100%,30rem); aspect-ratio:1; position:relative; display:grid; place-items:center; isolation:isolate; margin-inline:auto; }
+.orbital::before { position:absolute; inset:9% 19%; content:''; border:0; z-index:-1; }
+.orbital::after { position:absolute; content:''; width:1px; background:var(--line); top:0; bottom:0; left:50%; z-index:-2;opacity:.45; }
+.portrait { width:61%; aspect-ratio:1; border-radius:38%; overflow:hidden; background:radial-gradient(circle at 45% 33%,var(--surface,#f5f1e8),var(--line)); }
+.portrait img { width:100%; height:100%; object-fit:cover; display:block; }
+.dot { width:clamp(.5rem,1.65vw,1.65rem); aspect-ratio:1; border-radius:50%; position:absolute; pointer-events:none; }
+.one { background:var(--rose); bottom:7%; left:49%; width:3%; }.two { background:var(--orange); top:8%; left:48%; width:4%; }.three { background:var(--mint); bottom:13%; left:47%; width:6%; border-radius:34%; }.four { background:var(--ink); bottom:2%; left:49.5%;width:1%; }.five { background:var(--lime); top:14%; left:47%; width:6%;border-radius:34%; }
+.orbit-names { position:absolute;display:grid;gap:.14rem;right:-7%;text-align:left;color:var(--muted);font:500 clamp(.65rem,1vw,.94rem)/1.22 "TR Newsreader",Georgia,serif;transform:translateX(50%);z-index:-1; }.orbit-names span{opacity:.7}.orbit-names strong{font-weight:650;color:var(--ink)}
+.caption { position:absolute; right:0; bottom:0; font-size:.58rem; }
+.index { align-self:end; margin-bottom:clamp(1rem,5vw,4rem); display:grid; gap:.7rem; }
+.sample { border:1px solid var(--line); border-radius:.75rem; overflow:hidden; height:clamp(5rem,9vw,9rem); }
+.sample :global(*) { min-width:0; }
+.index a { font-size:.77rem; font-weight:650; display:flex; justify-content:space-between; gap:.25rem; }
+a:focus-visible { outline:2px solid var(--blue); outline-offset:4px; }
+@media(max-width:1180px){.orbit-names{display:none}}
+@media(max-width:900px) { .grid { grid-template-columns:minmax(0,1fr) minmax(0,1fr); padding:2rem 0; } .index { grid-column:1/-1; grid-template-columns:auto minmax(5rem,10rem) auto; align-items:center; justify-content:start; margin:0; } .index a { white-space:nowrap; } }
+@media(max-width:570px) { .grid { grid-template-columns:minmax(0,1fr); gap:2.2rem; } .orbital { width:min(78%,19rem); } .topline span:nth-child(2) { display:none; } .index { grid-template-columns:minmax(0,8.5rem) auto; } .index .eyebrow { grid-column:1/-1; } .bottomline { align-items:flex-start; } .bottomline a { white-space:nowrap; } }
+</style>

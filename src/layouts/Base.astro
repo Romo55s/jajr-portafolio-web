@@ -1,0 +1,10 @@
+---
+import '../styles/site.scss';
+const { title, description = 'Portafolio de Jose Antonio: menús digitales para WhatsApp, páginas de servicios y proyectos web a medida.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es-MX">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap" rel="stylesheet" /><title>{title} · Jose Antonio</title><meta name="description" content={description} /><meta name="robots" content="noindex,nofollow" /><noscript><style>.workwall__intro-overlay{display:none!important}</style></noscript></head>
+<body><a class="u-skip" href="#contenido">Saltar al contenido</a><slot /></body>
+</html>

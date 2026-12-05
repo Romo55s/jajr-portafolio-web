@@ -1,0 +1,44 @@
+/* Per-direction control grammar and robust screenshot framing. */
+.direction-shell{--signal:var(--accent);--action-bg:var(--accent);--action-fg:var(--on-accent);--action-radius:99px;--action-edge:var(--accent)}
+.direction-shell[data-direction="orbita"]{--signal:#5847a1;--action-bg:#413574;--action-fg:#fff;--action-radius:50px}
+.direction-shell[data-direction="galeria"]{--signal:#893d32;--action-bg:#732d26;--action-fg:#fff6ed;--action-radius:2px}
+.direction-shell[data-direction="firma"]{--signal:#ede4d8;--action-bg:#faf6ee;--action-fg:#161414;--action-radius:100px}
+.direction-shell[data-direction="plano"]{--signal:#b4c7fa;--action-bg:#bfcef8;--action-fg:#111731;--action-radius:3px}
+.direction-shell[data-direction="lienzo"]{--signal:#eed356;--action-bg:#eed356;--action-fg:#151414;--action-radius:16px}
+.direction-shell[data-direction="retrato"]{--signal:#edecdf;--action-bg:#dfded4;--action-fg:#191918;--action-radius:0}
+.direction-shell[data-direction="secuencia"]{--paper:#18161a;--ink:#fff2e7;--soft:#d0bfb5;--line:#4d3e42;--accent:#ffba9e;--on-accent:#221719;--card:#241f25;--font-display:"TR Newsreader",Georgia,serif;--font-body:"TR Inter",system-ui,sans-serif;--signal:#ffba9e;--action-bg:#ffba9e;--action-fg:#24181b;--action-radius:91px}
+.direction-shell ::selection{background:var(--signal);color:var(--paper)}
+.direction-shell .section-nav{align-items:center}
+.direction-shell .section-nav a{display:inline-flex;min-height:40px;align-items:center;gap:.42rem;text-decoration:none;position:relative}
+.direction-shell .section-nav a::after{content:"";position:absolute;inset:auto 0 4px;height:1px;background:var(--signal);transform:scaleX(.25);transform-origin:left;opacity:.25;transition:transform .24s,opacity .24s}
+.direction-shell .section-nav a:hover::after,.direction-shell .section-nav a:focus-visible::after{transform:scaleX(1);opacity:1}
+.direction-shell .tr-action,.direction-shell .project-info .project-link,.direction-shell .portfolio-contact a.primary{display:inline-flex;align-items:center;justify-content:center;gap:.55em;width:max-content;max-width:100%;min-height:44px;line-height:1.15;text-align:left;text-decoration:none;font-weight:720;font-size:.86rem;padding:.66rem .95rem;border:1px solid var(--action-edge);border-radius:var(--action-radius);background:var(--action-bg);color:var(--action-fg);transition:transform .2s cubic-bezier(.2,.6,.2,1),background .2s,color .2s,border-color .2s,box-shadow .2s;isolation:isolate}
+.direction-shell .tr-icon{flex:none;transition:transform .24s cubic-bezier(.15,.7,.2,1)}
+.direction-shell .portfolio-contact a.primary:not(.secondary){color:var(--action-fg)}
+.direction-shell .project-info .project-link,.direction-shell .portfolio-contact a.primary.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.direction-shell .project-info .project-link:hover,.direction-shell .portfolio-contact a.primary.secondary:hover{background:var(--action-bg);color:var(--action-fg);border-color:var(--action-bg)}
+.direction-shell .tr-action:hover,.direction-shell .primary:hover{transform:translateY(-2px)}
+.direction-shell a:hover>.tr-icon:last-child{transform:translate(2px,-1px)}
+.direction-shell .primary:active,.direction-shell .project-link:active,.direction-shell .tr-action:active{transform:translateY(1px)}
+.direction-shell[data-direction="plano"] .project-link{font-family:"TR Plex Mono",monospace;text-transform:uppercase;letter-spacing:.045em}
+.direction-shell[data-direction="galeria"] .project-link{border-color:transparent;border-block-end-color:var(--signal)}
+.direction-shell[data-direction="retrato"] .project-link{border-color:var(--line);border-inline-start:3px solid var(--signal)}
+.direction-shell .project-shot{width:100%;min-height:0!important;aspect-ratio:1440/850!important;align-self:center;display:block;background:var(--card)}
+.direction-shell .project-shot img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center!important}
+.direction-shell .project .project-label{display:flex;justify-content:space-between;align-items:start;gap:.65rem;line-height:1.45;margin-bottom:.3rem;font-size:max(.68rem,.82em)}
+.direction-shell .service-icon{display:inline-grid;place-items:center;width:43px;height:43px;color:var(--signal);border:1px solid var(--line);border-radius:var(--action-radius);margin:0 .45rem .45rem 0;vertical-align:middle}
+.direction-shell .service .service-no{vertical-align:middle}.direction-shell .service h3,.direction-shell .process-step h3{line-height:1.14;text-wrap:balance}
+.direction-shell .site-nav .u-cluster a{min-height:38px;display:inline-flex;align-items:center;gap:.25em}
+.direction-shell .site-nav .brand{min-height:44px}
+.direction-shell[data-direction="secuencia"] .portfolio-story{border-top:1px solid var(--line)}
+.direction-shell[data-direction="secuencia"] .project-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.direction-shell[data-direction="secuencia"] .project,.direction-shell[data-direction="secuencia"] .service{border:1px solid var(--line);padding:.8rem;background:var(--card)}
+@media(max-width:750px){.direction-shell .service-list,.direction-shell .process-list{grid-template-columns:repeat(2,minmax(0,1fr))}.direction-shell .project{min-height:0}.direction-shell .project-info{min-width:0}.direction-shell .site-nav{border-bottom:1px solid var(--line)}}
+@media(max-width:490px){.direction-shell .service-list,.direction-shell .process-list{grid-template-columns:minmax(0,1fr)}.direction-shell .site-nav .u-cluster a{min-height:43px;padding-inline:.55rem}.direction-shell .project-shot img{width:100%}.direction-shell .service{padding:1rem 0}.direction-shell .tr-action,.direction-shell .project-info .project-link,.direction-shell .portfolio-contact a.primary{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.direction-shell .tr-action:hover,.direction-shell .primary:hover,.direction-shell a:hover>.tr-icon:last-child{transform:none}}
+
+.direction-shell .project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-top:.85rem}
+.direction-shell .project-capture{display:inline-flex;align-items:center;gap:.4em;min-height:40px;font-size:.77rem;text-decoration:underline;text-underline-offset:.24em}
+.direction-shell [data-hero] h1{text-wrap:balance;overflow-wrap:anywhere}
+.direction-shell [data-hero] .preview{min-height:0}
+@media(prefers-reduced-motion:reduce){.signature__replay{display:none!important}}

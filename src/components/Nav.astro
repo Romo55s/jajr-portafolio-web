@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+export interface Props { active?: string; }
+const { active = '' } = Astro.props;
+const concepts = [['orbita','Órbita'],['galeria','Galería'],['firma','Firma'],['plano','Plano'],['lienzo','Lienzo'],['retrato','Retrato'],['secuencia','Secuencia']];
+---
+<header class="top site-nav u-shell">
+  <a href="/" class="brand"><b>TR</b><span>Jose Antonio<small>Portafolio</small></span></a>
+  <nav class="u-cluster" aria-label="Propuestas visuales">
+    {concepts.map(([slug,name], i) => <a href={'/conceptos/'+slug+'/'} target="_blank" rel="noopener noreferrer" aria-current={slug === active ? 'page' : undefined}><small>{String(i+1).padStart(2,'0')}</small> {name}<Icon name="open" size={12}/></a>)}
+  </nav>
+</header>
+<style lang="scss">
+.top{padding-block:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 25px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1.1;font-weight:750}
+.brand b{border:1px solid var(--ink);border-radius:50%;width:39px;aspect-ratio:1;display:grid;place-items:center;font-size:.83rem}
+.brand small{display:block;font-size:.65rem;color:var(--soft);font-weight:500;margin-top:4px}
+nav{gap:4px}nav a{text-decoration:none;font-size:.72rem;padding:.37rem .55rem;border:1px solid transparent;border-radius:2rem;white-space:nowrap}nav a:hover{border-color:var(--line)}nav a[aria-current]{background:var(--ink);color:var(--paper)}nav small{opacity:.76}
+</style>

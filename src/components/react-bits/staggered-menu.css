@@ -1,0 +1,182 @@
+.staggered-menu-wrapper {
+  --sm-accent: #c34a54;
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.staggered-menu-wrapper.fixed-wrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.staggered-menu-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  min-height: 4.2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1.2rem;
+  border-bottom: 1px solid rgb(244 243 239 / 12%);
+  background: #080808;
+  pointer-events: none;
+}
+
+.staggered-menu-header > * { pointer-events: auto; }
+
+.sm-logo {
+  display: inline-flex;
+  align-items: center;
+  width: 6rem;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+
+.sm-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.sm-toggle {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sm-button-color, #fff);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+.sm-toggle:hover { background: transparent; }
+.sm-toggle:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.sm-hamburger {
+  position: relative;
+  display: block;
+  width: 1.05rem;
+  height: .9rem;
+}
+
+.sm-hamburger-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: top 340ms ease-in-out, transform 340ms ease-in-out, opacity 220ms ease-in-out;
+}
+
+.sm-hamburger-line-top { top: .1rem; }
+.sm-hamburger-line-middle { top: .42rem; }
+.sm-hamburger-line-bottom { top: .74rem; }
+
+.staggered-menu-wrapper[data-open] .sm-hamburger-line-top { top: .42rem; transform: rotate(45deg); }
+.staggered-menu-wrapper[data-open] .sm-hamburger-line-middle { opacity: 0; transform: scaleX(.2); }
+.staggered-menu-wrapper[data-open] .sm-hamburger-line-bottom { top: .42rem; transform: rotate(-45deg); }
+
+.sm-prelayers {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  pointer-events: none;
+}
+
+.sm-prelayer { position: absolute; inset: 0; opacity: 0; }
+
+.staggered-menu-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 7.5rem 1.2rem 2rem;
+  background: #080808;
+  color: #fff;
+  pointer-events: auto;
+  opacity: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-position="left"] .staggered-menu-panel { right: auto; left: 0; }
+
+.sm-panel-inner { display: flex; flex: 1; flex-direction: column; }
+
+.sm-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.75rem, 3vh, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: smItem;
+}
+
+.sm-panel-item-wrap { position: relative; overflow: hidden; line-height: 1; }
+
+.sm-panel-item {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .12em 0 .2em;
+  color: #f4f3ef;
+  font-size: clamp(2.35rem, 11vw, 4rem);
+  font-weight: 550;
+  line-height: .98;
+  letter-spacing: -.065em;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.sm-panel-item:hover,
+.sm-panel-item:focus-visible {
+  color: var(--sm-accent);
+}
+.sm-panel-item:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+
+.sm-panel-item-label { display: inline-block; transform-origin: 50% 100%; }
+
+.sm-panel-item-number {
+  flex: 0 0 auto;
+  margin-top: .4em;
+  color: #c66a74;
+  font: 500 .72rem/1 var(--ww-font-mono, monospace);
+  letter-spacing: .04em;
+}
+
+@media (min-width: 1024px) {
+  .staggered-menu-wrapper.fixed-wrapper { display: none; }
+}
+
+@media (max-width: 360px) {
+  .staggered-menu-header { padding-inline: 1rem; }
+  .staggered-menu-panel { padding-inline: 1rem; }
+  .sm-panel-item { font-size: clamp(2.15rem, 10.5vw, 2.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-toggle,
+  .sm-hamburger-line,
+  .sm-panel-item { transition: none; }
+}

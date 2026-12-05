@@ -1,0 +1,35 @@
+---
+import Icon from '../components/Icon.astro';
+const portrait = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/tony-retrato-transparente.png`;
+---
+<section class="firma" aria-labelledby="firma-title">
+  <div class="roundel" data-reveal>
+    <img src={portrait} alt="Retrato de Jose Antonio" width="76" height="76" />
+  </div>
+  <p class="saludo" data-reveal>Hola, soy Jose Antonio</p>
+  <h1 id="firma-title" data-reveal>Sitios hechos para<br /> <span>hacer negocio.</span></h1>
+  <p class="subtitulo" data-reveal>Menús para pedir por WhatsApp. Landings para que tus clientes agenden sin vueltas.</p>
+  <a class="firma-cta" href="#casos" data-reveal>Explorar mi trabajo <Icon name="down" size={16}/></a>
+  <div class="fit" aria-hidden="true"><span>PORTAFOLIO COMERCIAL</span><span>DISEÑO Y DESARROLLO</span></div>
+</section>
+<style lang="scss">
+  .firma {
+    --paper:#0b0b0b; --ink:#fcfcfc; --muted:#b5b5b5; --line:#2d2d2d;
+    position:relative; isolation:isolate; min-height: clamp(565px, 84vh, 880px);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding: clamp(3.7rem, 9vw, 8rem) 1.25rem 6rem;
+    background:var(--paper); color:var(--ink); text-align:center; font-family:var(--font-body);
+  }
+  .roundel { padding:4px; border:1px solid #525252; border-radius:50%; line-height:0; }
+  .roundel img { display:block; object-fit:cover; object-position:50% 38%; border-radius:50%; filter:grayscale(1); background:#66564b; }
+  .saludo { margin:1.2rem 0 .85rem; font-size:1rem; letter-spacing:.018em; color:var(--muted); }
+  h1 { font-family:var(--font-display); margin:0; font-size:clamp(2.45rem, 8.5vw, 8rem); font-weight:750; line-height:.92; letter-spacing:-.08em; }
+  h1 span { color:#d5d5d5; }
+  .subtitulo { color:var(--muted); max-width:34rem; margin:1.6rem 0 1.45rem; font-size:clamp(.97rem,2vw,1.19rem); line-height:1.6; }
+  .firma-cta { display:inline-flex; align-items:center; justify-content:center; gap:1.2rem; background:var(--ink); color:var(--paper); padding:.82rem 1.26rem; text-decoration:none; border-radius:100px; font-size:.92rem; font-weight:700; }
+  .firma-cta:hover { background:#d5d5d5; }
+  .firma-cta:focus-visible { outline:2px solid var(--ink); outline-offset:5px; }
+  .fit { position:absolute; bottom:1.25rem; left:5%; right:5%; display:flex; justify-content:space-between; gap:1rem; border-top:1px solid var(--line); padding-top:.85rem; color:var(--muted); font: .65rem/1.4 monospace; letter-spacing:.08em; text-align:left; }
+  .fit span:last-child { text-align:right; }
+  @media(max-width:370px){ .firma {min-height:520px;} .fit{font-size:.56rem;} }
+</style>

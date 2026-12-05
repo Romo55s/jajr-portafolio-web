@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Cases from '../../components/Cases.astro';
+import Icon from '../../components/Icon.astro';
+import StudioMark from '../../components/StudioMark.astro';
+import '../../styles/portfolio-base.scss';
+import '../../styles/orbita-full.scss';
+import '../../styles/galeria-full.scss';
+import '../../styles/firma-full.scss';
+import '../../styles/plano-full.scss';
+import '../../styles/lienzo-full.scss';
+import '../../styles/retrato-full.scss';
+import Orbita from '../../directions/Orbita.astro';
+import Galeria from '../../directions/Galeria.astro';
+import Firma from '../../directions/Firma.astro';
+import Plano from '../../directions/Plano.astro';
+import Lienzo from '../../directions/Lienzo.astro';
+import Retrato from '../../directions/Retrato.astro';
+import Secuencia from '../../directions/Secuencia.astro';
+import '../../styles/studio.scss';
+export function getStaticPaths() {
+ return [
+   {params:{slug:'orbita'},props:{name:'Órbita',Hero:Orbita}},
+   {params:{slug:'galeria'},props:{name:'Galería',Hero:Galeria}},
+   {params:{slug:'firma'},props:{name:'Firma',Hero:Firma}},
+   {params:{slug:'plano'},props:{name:'Plano',Hero:Plano}},
+   {params:{slug:'lienzo'},props:{name:'Lienzo',Hero:Lienzo}},
+   {params:{slug:'retrato'},props:{name:'Retrato',Hero:Retrato}},
+   {params:{slug:'secuencia'},props:{name:'Secuencia',Hero:Secuencia}},
+ ];
+}
+const {name,Hero}=Astro.props;
+---
+<Base title={name}>
+  <div class="direction-shell" data-direction={Astro.params.slug}>
+    <div class="ink-line" aria-hidden="true"></div><Nav active={Astro.params.slug}/>
+    <StudioMark direction={Astro.params.slug} />
+    <main id="contenido"><div data-hero><Hero /></div><nav class="section-nav u-shell" aria-label="Secciones de esta propuesta"><a href="#casos"><Icon name="screen" size={17}/> Proyectos</a><a href="#servicios"><Icon name="web" size={17}/> Servicios</a><a href="#proceso"><Icon name="folder" size={17}/> Proceso</a><a href="#contacto"><Icon name="arrow" size={17}/> Contacto</a></nav><Cases direction={Astro.params.slug} /></main>
+  </div>
+</Base>
+<script>import '../../scripts/motion';</script>
+

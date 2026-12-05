@@ -1,0 +1,10 @@
+.reanimate/
+.impeccable/
+.vscode/
+.astro/
+dist/
+node_modules/
+preview/
+
+.env*
+!.env.example

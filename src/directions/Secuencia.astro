@@ -1,0 +1,47 @@
+---
+import Icon from '../components/Icon.astro';
+const chapters = [
+ {n:'01',title:'De la carta al pedido.',role:'Menú, carrito y WhatsApp',copy:'Imagina que escaneas un stand, eliges una quesabirria y revisas tu subtotal. En vez de escribir todo desde cero, la carta prepara el mensaje que tú decides enviar.',shot:'birria',alt:'Portada de la birriería demo', href:'/demo-birria/',cta:'Probar el carrito'},
+ {n:'02',title:'Una cita, otro ritmo.',role:'IBSA Nutrición · Cal.com externo',copy:'Cuando el objetivo es reservar, la landing explica el servicio y deja un solo siguiente paso: el botón que abre la agenda de IBSA en otra pestaña.',shot:'ibsa',alt:'Captura de la portada real de IBSA Nutrición',href:'https://www.ibsa-nutricion.com/',cta:'Abrir IBSA'},
+ {n:'03',title:'La agenda dentro del sitio.',role:'Total Property Builders · Cal.com integrado',copy:'La visita puede seguir allí mismo. La landing de CENTRIX presenta el proyecto y ofrece el calendario en su sección de contacto.',shot:'total',alt:'Captura de la portada real de Total Property Builders',href:'https://totalpropertybuildersnvmx.com/?lang=en',cta:'Abrir Total Property'},
+ {n:'04',title:'Del escaparate a cotizar.',role:'Kuni · Galerías y WhatsApp',copy:'Las fotos abren la conversación. Kuni organiza cocinas y carpintería por categorías, muestra proyectos y facilita pedir una cotización.',shot:'kuni',alt:'Captura de la portada real de Kuni',href:'https://kuni-rho.vercel.app/',cta:'Abrir Kuni'},
+];
+---
+<section class="seq-intro u-shell" aria-labelledby="seq-title">
+ <div><p data-reveal>Jose Antonio · Estudio independiente</p><h1 id="seq-title" data-reveal>Una visita.<br/>Un siguiente <span>paso.</span></h1><p data-reveal>Una carta que se convierte en un pedido. Una landing que lleva a una cita. Así diseño webs para negocios que quieren que pasen cosas.</p><a class="tr-action" href="#historia"><Icon name="down" size={18}/> Empezar la historia</a></div>
+ <div class="seq-cover" data-reveal aria-hidden="true"><img src="/tony-retrato-transparente.png" width="420" height="420" alt="" fetchpriority="high"/><span>MENÚS / AGENDAS / LANDINGS</span></div>
+</section>
+<section id="historia" class="sequence u-shell" aria-label="Historia interactiva de cuatro proyectos" data-story>
+ <div class="seq-sticky" aria-hidden="true">
+   <div class="seq-status"><span>Trabajo en pantalla</span><span data-story-status>01 / 04</span></div>
+   <div class="seq-gallery">{chapters.map((c,i)=><figure class:list={['seq-frame',{'is-current':i===0}]} data-story-frame><img src={'/cases/'+c.shot+'.webp'} width="1440" height="850" alt="" loading={i===0?'eager':'lazy'} /></figure>)}</div>
+   <div class="seq-meter"><b data-story-meter></b></div>
+ </div>
+ <div class="seq-chapters">
+  {chapters.map((c,i)=><article class="seq-chapter" data-story-chapter data-step={i}>
+   <span class="seq-number" aria-hidden="true">{c.n}</span><p class="seq-role">{c.role}</p><h2>{c.title}</h2><p class="seq-copy">{c.copy}</p>
+   <img class="seq-fallback" src={'/cases/'+c.shot+'.webp'} width="1440" height="850" alt={c.alt} loading="lazy"/>
+   <a class="tr-action" href={c.href} target="_blank" rel="noopener noreferrer"><Icon name="open" size={17}/>{c.cta}</a>
+  </article>)}
+ </div>
+</section>
+<style lang="scss">
+.seq-intro{min-height:min(680px,74svh);display:grid;align-items:center;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1.2rem,5vw,5rem);padding-block:clamp(2.1rem,6vw,6rem);border-bottom:1px solid var(--line)}
+.seq-intro h1{font:420 clamp(3.4rem,8.5vw,8.2rem)/.82 var(--font-display);margin:.28em 0 .26em;letter-spacing:-.09em;overflow-wrap:anywhere}
+.seq-intro h1 span{color:var(--signal)}.seq-intro p{max-width:50ch;color:var(--soft)}.seq-intro p:first-child,.seq-cover span,.seq-number,.seq-role,.seq-status{font:400 .72rem/1.45 'TR Plex Mono',monospace;text-transform:uppercase;letter-spacing:.09em}
+.seq-cover{position:relative;align-self:stretch;min-height:370px;isolation:isolate;overflow:hidden;display:grid;align-content:end;justify-items:center;border:1px solid var(--line);background:radial-gradient(ellipse at 53% 69%,#5b3c42 0%,#22191e 53%,#191719 100%)}
+.seq-cover img{width:min(100%,455px);object-fit:contain;object-position:center bottom;align-self:end;position:relative;z-index:1}.seq-cover::before{content:"";position:absolute;inset:10% 11%;border:1px solid #e7a38d55;border-radius:48% 48% 3px 3px}.seq-cover span{position:absolute;z-index:2;inset:auto auto 11px 13px;background:#161418;color:#fff1e8;padding:.4em}
+.sequence{padding-block:clamp(2.2rem,6vw,5rem);display:block;position:relative}.seq-sticky{display:none}
+.sequence[data-story-ready]{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr);gap:clamp(1.2rem,4vw,4rem)}
+.sequence[data-story-ready] .seq-sticky{display:block;position:sticky;align-self:start;top:clamp(2rem,13svh,9rem);min-width:0}
+.seq-status{display:flex;justify-content:space-between;gap:.75rem;padding:.72rem 0;color:var(--soft)}
+.seq-gallery{display:grid;isolation:isolate;overflow:hidden;aspect-ratio:1440/850;background:var(--card);border:1px solid var(--line)}
+.seq-frame{margin:0;grid-area:1/1;opacity:0;pointer-events:none}.seq-frame.is-current{opacity:1}.seq-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.seq-meter{height:2px;background:var(--line);margin-top:1rem;overflow:hidden}.seq-meter b{height:100%;display:block;background:var(--signal);transform-origin:left;transform:scaleX(0)}
+.seq-chapter{padding:clamp(1.2rem,4vw,4rem) 0;min-width:0;border-block-start:1px solid var(--line)}
+.sequence[data-story-ready] .seq-chapter{display:grid;align-content:center;justify-items:start;min-height:58svh}
+.seq-chapter h2{font:420 clamp(2.8rem,5.5vw,5.8rem)/.89 var(--font-display);letter-spacing:-.076em;margin:.1em 0 .25em}
+.seq-number{color:var(--signal)}.seq-role,.seq-copy{color:var(--soft)}.seq-copy{max-width:49ch}.seq-fallback{display:block;width:100%;border:1px solid var(--line);margin:.6rem 0 1rem}
+.sequence[data-story-ready] .seq-fallback{display:none}.seq-chapter a{margin-top:.65rem}
+@media(max-width:800px){.seq-intro{grid-template-columns:1fr}.seq-cover{min-height:240px;max-height:365px}.seq-cover img{width:min(79%,360px)}.sequence[data-story-ready]{display:block}.sequence[data-story-ready] .seq-sticky{display:none}.sequence[data-story-ready] .seq-chapter{min-height:0}.sequence[data-story-ready] .seq-fallback{display:block}}
+</style>
