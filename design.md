@@ -41,14 +41,14 @@ La dirección toma como referencia estructural la página de Jean-Christophe Suz
 
 4. **Proyectos seleccionados**
    - Última sección de contenido de portafolio y pieza visual principal después de la sección “Sobre mí”.
-   - Encabezado discreto con “TRABAJO SELECCIONADO” y una descripción corta. No se inventan años; cada fila lleva un índice ordinal `01–04`.
-   - Diseño de escritorio en dos columnas: índice a la izquierda y vista previa grande a la derecha, siguiendo la composición del bloque Showcase 1.
+   - Encabezado discreto con “TRABAJO SELECCIONADO” y una descripción corta. No se inventan años ni se numeran las filas.
+   - Diseño de escritorio en dos columnas: lista enlazada a la izquierda y vista previa grande a la derecha, siguiendo la composición del bloque Showcase 1.
    - Cada fila informa nombre, categoría y tipo de pieza. El título y la categoría se pueden leer de un vistazo, sin tarjetas de métricas ni bloques de texto largos.
-   - Al entrar con puntero, enfocar con teclado o seleccionar una fila, la franja de fondo activa se desplaza con resorte y la vista previa cambia al proyecto activo.
+   - Al entrar con puntero o enfocar con teclado, la franja de fondo activa se desplaza con resorte y la vista previa cambia al proyecto activo. Cada fila completa es un enlace que abre ese proyecto en una pestaña nueva; al presionarla, el enlace y la flecha hacen un movimiento breve.
    - La vista previa conserva su portada fija y precarga los cuatro clips en segundo plano cuando el visitante se acerca a la sección (solo escritorio). El video activo usa `preload="auto"`; al cambiar de proyecto, la imagen sigue visible mientras el clip entra con un fundido breve. En móvil y con movimiento reducido se conserva la portada.
    - Al respetar `prefers-reduced-motion`, se muestra la portada fija. La interacción no depende solo del color ni del hover.
-   - En móvil, la imagen de portada aparece sobre el índice compacto; los clips no se insertan ni se descargan. El botón “Abrir proyecto” permanece disponible para toque.
-   - Las filas son botones accesibles para cambiar la vista previa; el botón “Abrir proyecto” enlaza al sitio activo y abre otra pestaña con `rel="noopener noreferrer"`, incluido Casa del Borrego, cuya demo ya está publicada.
+   - En móvil, la imagen de portada aparece sobre la lista compacta; los clips no se insertan ni se descargan. Las filas completas permanecen disponibles como enlaces para toque.
+   - Las filas son enlaces accesibles con foco visible y `rel="noopener noreferrer"`. El foco actualiza la vista previa; al activar una fila se abre el destino en otra pestaña, incluido Casa del Borrego, cuya demo ya está publicada.
 
    ### Proyectos y contenido verificado
 
@@ -63,7 +63,7 @@ La dirección toma como referencia estructural la página de Jean-Christophe Suz
 
 5. **Contacto**
    - Cierre claro y sereno, con el título “¿Qué quieres que hagan tus clientes?” y una frase de contexto.
-   - Formulario de servicio, negocio opcional y nota opcional. La selección y los textos se convierten en un mensaje de WhatsApp, sin enviar nada automáticamente.
+   - Formulario con servicio, nombre del negocio y descripción obligatorios. El botón permanece desactivado hasta que los tres campos tengan contenido. La selección y los textos se convierten en un mensaje de WhatsApp, sin abrir WhatsApp si falta algún dato ni enviar nada automáticamente.
    - Botón con acción explícita: “Preparar mensaje en WhatsApp”.
    - Campos con etiquetas persistentes, contraste suficiente, foco visible y aviso de que WhatsApp abrirá el mensaje para revisión.
 

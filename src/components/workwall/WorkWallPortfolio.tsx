@@ -12,11 +12,18 @@ const whatsapp = 'https://wa.me/523331890526';
 
 export default function WorkWallPortfolio() {
   function startInquiry(event: FormEvent<HTMLFormElement>) {
+    const businessInput = event.currentTarget.elements.namedItem('business') as HTMLInputElement;
+    const noteInput = event.currentTarget.elements.namedItem('note') as HTMLTextAreaElement;
+    const business = businessInput.value.trim();
+    const note = noteInput.value.trim();
+
+    businessInput.setCustomValidity(business ? '' : 'Escribe el nombre de tu negocio.');
+    noteInput.setCustomValidity(note ? '' : 'Cuéntame qué te gustaría resolver.');
+    if (!event.currentTarget.reportValidity()) return;
+
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const service = String(form.get('service') || 'Otro proyecto');
-    const business = String(form.get('business') || '').trim();
-    const note = String(form.get('note') || '').trim();
     const lines = [
       'Hola Jose Antonio, quiero platicar sobre un proyecto web.',
       `Servicio: ${service}.`,

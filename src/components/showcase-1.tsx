@@ -140,19 +140,20 @@ export function Showcase1() {
         <div className="workwall__showcase1-grid grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="workwall__showcase1-list relative flex flex-col">
             {items.map((item, index) => (
-              <motion.button
+              <motion.a
                 key={item.id}
-                type="button"
-                onClick={() => selectItem(item.id)}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 onMouseEnter={() => selectItem(item.id)}
                 onFocus={() => selectItem(item.id)}
-                aria-pressed={activeId === item.id}
-                aria-label={`Mostrar proyecto ${index + 1}: ${item.title}, ${item.subtitle}`}
+                aria-label={`Abrir ${item.title}: ${item.subtitle} (se abre en una pestaña nueva)`}
                 initial={{ opacity: 0, y: reduce ? 0 : 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: index * 0.05 }}
-                className={`workwall__showcase1-row relative w-full cursor-pointer py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:py-6 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 ${activeId === item.id ? "is-active" : ""}`}
+                whileTap={reduce ? undefined : { scale: 0.985 }}
+                className={`workwall__showcase1-row relative w-full cursor-pointer py-5 text-left no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950 focus-visible:ring-offset-2 focus-visible:ring-offset-white sm:py-6 dark:focus-visible:ring-white dark:focus-visible:ring-offset-neutral-950 ${activeId === item.id ? "is-active" : ""}`}
               >
                 {activeId === item.id && (
                   <motion.span
@@ -163,21 +164,18 @@ export function Showcase1() {
                   />
                 )}
                 <span className="workwall__showcase1-row-content relative flex items-center justify-between gap-4 px-4 sm:px-6">
-                  <span className="workwall__showcase1-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="min-w-0 flex-1">
                     <span className="workwall__showcase1-title">{item.title}</span>
                     <span className="workwall__showcase1-subtitle">{item.subtitle}</span>
                   </span>
-                  {activeId === item.id && (
-                    <motion.span
-                      layoutId={`${id}-active-indicator`}
-                      aria-hidden="true"
-                      className="workwall__showcase1-indicator"
-                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 25 }}
-                    />
-                  )}
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="workwall__showcase1-arrow"
+                    size={19}
+                    strokeWidth={1.6}
+                  />
                 </span>
-              </motion.button>
+              </motion.a>
             ))}
           </div>
 
@@ -229,7 +227,6 @@ export function Showcase1() {
             </a>
           </div>
         </div>
-        <p className="workwall__showcase1-note">SELECCIONA UN PROYECTO PARA VER SU RECORRIDO</p>
       </div>
     </section>
   );
